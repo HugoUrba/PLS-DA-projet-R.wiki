@@ -1,4 +1,4 @@
-**How to proceed with our plsda algorithm, and function calls ?**
+### ### **How to proceed with our plsda algorithm, and function calls ?**
 
 The following use case as a tutorial expects to give main insights and some guidance. The code of functions can be fully deployed. 
 
@@ -172,8 +172,8 @@ print(spread)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203575862-31263a41-6155-4b5d-8e08-e3e1b1ef493d.png)
 
-Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components.
-To better define the number of relevant components, we should recommend to do also the plsda.cv funtion (cv=cross-validation) available in our repository.
+Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components or with cross-validation.
+To better define the number of relevant components, we should recommend to proceed in a next move with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. 
 ```{r}
 
  plsda.fit<-function(formula, data, ncomp = 2){
