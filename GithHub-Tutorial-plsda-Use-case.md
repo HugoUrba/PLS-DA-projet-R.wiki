@@ -173,7 +173,7 @@ print(spread)
 ![image](https://user-images.githubusercontent.com/114347666/203575862-31263a41-6155-4b5d-8e08-e3e1b1ef493d.png)
 
 Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components or with cross-validation.
-To better define the number of relevant components, we should recommend to proceed in a next move with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. 
+To better define the number of relevant components, we should recommend to proceed in a next move with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. One can test whether the Press decreasment is greater than a threshold chosen by the user.
 ```{r}
 
  plsda.fit<-function(formula, data, ncomp = 2){
@@ -319,13 +319,17 @@ print.classi <- function(objetPLSDA){
 #Example:activation with ncomp=2
 
 fit1<-plsda.fit(classe~.,breast.train,ncomp=2)
-print(fit1)
 ```
-some examples to select only a given attribute:
+some examples to display only a given attribute:
 ```{r}
-print(fit1$intercept)
-print(fit1$Xloadings)
-print(fit1$Yloadings)
+head(fit1$scores)
+![image](https://user-images.githubusercontent.com/114347666/205343349-28d5615c-d9e4-460a-ad88-4bc290e0ec34.png)
+
+head(fit1$Yscores)
+![image](https://user-images.githubusercontent.com/114347666/205343469-2c252be5-9438-4027-8634-f6c3d0e1797a.png)
+
+head(fit1$Xweights)
+![image](https://user-images.githubusercontent.com/114347666/205343549-da3f0ffd-fea6-4e5e-b953-eb5bb76fb28b.png)
 ```
 
 Now, let’s proceed to the predict
