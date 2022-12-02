@@ -320,17 +320,16 @@ print.classi <- function(objetPLSDA){
 
 fit1<-plsda.fit(classe~.,breast.train,ncomp=2)
 ```
-some examples to display only a given attribute:
+Some examples to display only a given attribute:
 ```{r}
 head(fit1$scores)
 head(fit1$Yscores)
 head(fit1$Xweights)
-
 ```
 ![image](https://user-images.githubusercontent.com/114347666/205343349-28d5615c-d9e4-460a-ad88-4bc290e0ec34.png)
 ![image](https://user-images.githubusercontent.com/114347666/205343469-2c252be5-9438-4027-8634-f6c3d0e1797a.png)
 ![image](https://user-images.githubusercontent.com/114347666/205343549-da3f0ffd-fea6-4e5e-b953-eb5bb76fb28b.png)
-Now, let’s proceed to the predict
+Now, let’s proceed to the predict. Confusion matrix is displayed thanks to the native Summary function that we overloaded. 
 ```{r}
 plsda.predict <- function(objetPLSDA, newdata, type = "class"){
   if (class(objetPLSDA) != "PLSDA") {
@@ -368,6 +367,7 @@ plsda.predict <- function(objetPLSDA, newdata, type = "class"){
 #Function activation
 #pls <- plsda.fit(Species~., data = iris, ncomp = 2)
 #plsda.predict(pls, newdata = iris[,1:4], type = "class")
+summary.PLSDA(fit)
 ```
-
+![image](https://user-images.githubusercontent.com/114347666/205345629-568dae2a-7c7a-468d-bf00-aa8137124f68.png)
 
