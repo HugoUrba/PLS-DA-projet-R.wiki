@@ -85,7 +85,7 @@ print(head(X))
 X_scale <-plsda.scale(X,reduce=TRUE)
 
 
-#Overload of the print method
+#Overloading of the print method
 
 print.scale <- function(objet){
   cat("New column mean (should be around 0)",":")
