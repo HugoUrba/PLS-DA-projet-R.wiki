@@ -23,10 +23,10 @@ summary(d)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203572786-6c61855e-e079-4929-a2a5-c56cdc9d622c.png)
 
-Extraction of the target variable and transformation into dummies. function to be called (notice that this function is included in the fit funtion stage): "plsda.dummies" - encoding : S3 with the print native function overloaded. # Use this function only for one Y at a time !
+Extraction of the target variable and transformation into dummies. function to be called (notice that this function is embedded in the fit funtion stage): "plsda.dummies" - encoding : S3 with the print native function overloaded. # Use this function only for one Y at a time !
 Console output:print.dummies()
 ```{r}
-plsda.dumnies <- function (X,name){
+plsda.dummies <- function (X,name){
   instance <- list()
   # return the specified column X as a factor rather than a numeric
   instance$fX<- as.factor(as.vector(X))
@@ -38,7 +38,7 @@ plsda.dumnies <- function (X,name){
   return(instance)
 }
 
-object<- plsda.dumnies(iris[,5])
+object<- plsda.dummies(iris[,5])
 print(object)
 
 #Native print( ) function overloaded to display the matrix of indicator variables
@@ -57,25 +57,27 @@ print(object)
 Scaling of X. Function to be called (notice that this function is included in the fit funtion stage) : "plsda.scale" - encoding : S3 with the print native function overloaded. 
 Console output:print.scale())
 ```{r}
-plsda.scale <- function(X,reduce =TRUE){
-  #vérifier si la matrice est numerique
+plsda.scale <- function(X,reduce = FALSE){
+  #Check wether the matrix is numeric
   X<-as.matrix(X)
   if(typeof(X)!="double"){
-    stop("Not expected character's matrix") }
+    stop("Not expected character's matrix")
+  }
   #creation of the instance which returns reduced-centered matrix. Each variable-mean and its standard deviation are collected into a list
   instance <- list()
   #function mean applied row per row to each X column
   instance$mean <-apply(X,1,function(x){return(x-mean(x))})
   #condition on reduce
   if(reduce==TRUE){
-  #compute the coefficients of the matrix in dividing the standard deviation
-
+    #compute the coefficients of the matrix in dividing the standard deviation
+    
     instance$new_X <- apply(instance$mean,1,function(x){return(x/sd(x))})
     instance$new_mean_col <- apply(instance$new_X,2,mean)
     instance$new_mean_sd <- apply(instance$new_X,2,sd)
     class(instance) <- "scale"
     return(instance)
- }
+  
+  }
 } 
 
 #activation. Extraction of X
@@ -105,7 +107,7 @@ print.scale(X_scale)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203574173-a26307a5-4bdf-48d5-bc89-5cebd4f0bec0.png)
 
-Sample split into a train sample and into a test sample. Function to be called : "pls.split.sample" - encoding : S3 with the print native function overloaded. 
+Sample split into a train sample and into a test sample. Function to be called : "plsda.split.sample" - encoding : S3 with the print native function overloaded. 
 Output function to call:print.split()
 ```{r}
 #Class S3 split function
@@ -172,8 +174,8 @@ print(spread)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203575862-31263a41-6155-4b5d-8e08-e3e1b1ef493d.png)
 
-Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components or with cross-validation.
-To better define the number of relevant components, we should recommend to proceed first with the choice of the number of components, then, in a next move, with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. One can test whether the Press decreasment is greater than a threshold chosen by the user.
+Now, let's proceed to the fit. Function to be called : "plsda.fit" with the selection either of the number of components either of the cross-validation.
+To better define the number of relevant components, we should recommend to proceed first with the choice of the number of components, then, in a next move, with the cross-validation. Cross-validation allows to calculate the RESS (Residual Sum of Squares) - the RESS is one of the outputs of our function. the RESS helps to make a decision regarding the selection on the right number of components to be kept : components with the lowest RESS should be kept. 
 ```{r}
 
  plsda.fit<-function(formula, data, ncomp = 2){
@@ -184,15 +186,6 @@ To better define the number of relevant components, we should recommend to proce
   Y <- model.response(model.frame(formula, data = data))
   Y <- as.factor(as.vector(Y))
     
-  ## Check Y input
-# Check if response variable is a factor (categorical variable)
-check_Y<-function(Y){is.factor(Y)==FALSE){
-    stop("The target variable must be a factor")
-}
-# Check if there is no missing values in target variable
-  if (length(complete.cases(Y)[complete.cases(Y)])!= length(Y)){
-    stop("No missing values allowed in target variable")
-}
 # Check if response variable contains at least 2 levels
   if(nlevels(Y)<2){
     stop("The response variable must contain at least 2 levels")
