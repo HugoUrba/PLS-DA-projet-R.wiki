@@ -22,7 +22,7 @@ summary(d)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203572786-6c61855e-e079-4929-a2a5-c56cdc9d622c.png)
 
-Extraction of the target variable and transformation into dummies. function to be called : "plsda.dummies" - encoding : S3 with print overload. # Use this function only for pls 1 ! (for PLS 2, )
+Extraction of the target variable and transformation into dummies. function to be called (notice that this function is included in the fit funtion stage): "plsda.dummies" - encoding : S3 with the print native function overloaded. # Use this function only for one Y at a time !
 Console output:print.dummies()
 ```{r}
 plsda.dumnies <- function (X,name){
@@ -54,7 +54,7 @@ print.dumnies(Y_dummy)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203573679-ac15e91f-981f-4785-b20f-ca92ac13b151.png)
 
-Scaling of X. Function to be called (notice that this function is included in the fit funtion stage : "plsda.scale" - encoding : S3 with print overload. 
+Scaling of X. Function to be called (notice that this function is included in the fit funtion stage) : "plsda.scale" - encoding : S3 with the print native function overloaded. 
 Console output:print.scale())
 ```{r}
 plsda.scale <- function(X,reduce =TRUE){
@@ -105,7 +105,7 @@ print.scale(X_scale)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203574173-a26307a5-4bdf-48d5-bc89-5cebd4f0bec0.png)
 
-Sample split into data_train/Test. Function to be called : "pls_split_sample" - encoding : S3 with print overload. 
+Sample split into data_train/Test. Function to be called : "pls_split_sample" - encoding : S3 with the print native function overloaded. 
 Output function to call:print.split()
 ```{r}
 #Class S3 split function
@@ -173,7 +173,7 @@ print(spread)
 ![image](https://user-images.githubusercontent.com/114347666/203575862-31263a41-6155-4b5d-8e08-e3e1b1ef493d.png)
 
 Now, let's proceed to the fit. Function to be called : "plsda.fit" with selection of the number of components or with cross-validation.
-To better define the number of relevant components, we should recommend to proceed in a next move with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. One can test whether the Press decreasment is greater than a threshold chosen by the user.
+To better define the number of relevant components, we should recommend to proceed first with the choice of the number of components, then, in a next move, with cross-validation. Cross-validation allows to calculate a PREDiction Sum of Squares (PRESS) :  a summary measure of the fit of a model to a sample of observations that were not themselves used to estimate the model. One can test whether the Press decreasment is greater than a threshold chosen by the user.
 ```{r}
 
  plsda.fit<-function(formula, data, ncomp = 2){
