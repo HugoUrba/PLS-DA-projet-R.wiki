@@ -1,8 +1,10 @@
 **Thanks to our RShiny App, you can:**
+
 - download a csv.file
 - preview the dataset
 - choose X axis et Y axis 
 - visualise miscellaneous graphs : 
+
      -a screeplot on which we can see the importance of each component (eigen values) ;
      - a screeplot on which we can see the importance of each explanatory variable (square root of their eigenvalues X their loadings (Xloadings)) ;
      - the map of the individuals
@@ -24,12 +26,15 @@ We strongly recommend to download **directly** the train sample obtained thanks 
    - Precise if there are some quotes
 
 **(4) Replicate the same actions for downloading the test sample **
+![image](https://user-images.githubusercontent.com/114347666/205456237-d6e165f4-7de3-44fa-88f9-823eac2b2609.png)
 
 **(5) Click now on "Fit the Model"** : you can visualise the PLSDA outputs such as Xscores, Xloadings, ...
-![image](https://user-images.githubusercontent.com/114347666/205456237-d6e165f4-7de3-44fa-88f9-823eac2b2609.png)
+![image](https://user-images.githubusercontent.com/114347666/205456380-5dabfb47-4f89-4873-9cad-e3be3f9018ea.png)
 
 
 **(6) Click now on "Predict"** : you can visualise the confusion matrix and the accuracy score...
+![image](https://user-images.githubusercontent.com/114347666/205456397-dc6984b9-e72c-4419-be02-481b3a0dac89.png)
+
 
 **(7) Now, you shall view the graphs by clicking ont "Graphiques" : 
 ![image](https://user-images.githubusercontent.com/114347666/205456302-64e30e97-47a0-4e91-8f6e-48cfe85dbada.png)
