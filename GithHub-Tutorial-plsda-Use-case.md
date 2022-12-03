@@ -54,8 +54,8 @@ print.dumnies(Y_dummy)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203573679-ac15e91f-981f-4785-b20f-ca92ac13b151.png)
 
-Scaling of X. Function to be called : "plsda.dummies" - encoding : S3 with print overload. 
-Console output:print.scale()
+Scaling of X. Function to be called (notice that this function is included in the fit funtion stage : "plsda.scale" - encoding : S3 with print overload. 
+Console output:print.scale())
 ```{r}
 plsda.scale <- function(X,reduce =TRUE){
   #vérifier si la matrice est numerique
