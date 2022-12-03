@@ -27,30 +27,29 @@ Extraction of the target variable and transformation into dummies. function to b
 Console output:print.dummies()
 ```{r}
 plsda.dumnies <- function (X,name){
-  
   instance <- list()
-  # renvoyer la colonne spécifiée X en tant que facteur plutôt que numérique.
+  # return the specified column X as a factor rather than a numeric
   instance$fX<- as.factor(as.vector(X))
-  # les Modalités du facteur
+  # Factor levels / modalities
   instance$levels <- levels(instance$fX)
-  # Matrice d'indicatrices
+  # Indicator Matrix
   instance$dum <- sapply(instance$levels,function(x){ifelse(instance$fX==x,1,0)})
-  class(instance) <- "dumnies"
+  class(instance) <- "dummies"
   return(instance)
 }
 
-Y_dummy <- plsda.dumnies(d[,10])
-#print(object)
+object<- plsda.dumnies(iris[,5])
+print(object)
 
-#surcharger la méthode print pour afficher la matrice des variables indicatrices
+#Native print( ) function overloaded to display the matrix of indicator variables
 
-print.dumnies <- function(objet){
+print.dummies <- function(objet){
   cat("dummy species ","\n")
   dumny <- as.matrix(objet$dum)
-  print(head(dumny))
+  print(dumny)
 
 }
-print.dumnies(Y_dummy)
+print(object)
 
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203573679-ac15e91f-981f-4785-b20f-ca92ac13b151.png)
@@ -63,7 +62,7 @@ plsda.scale <- function(X,reduce =TRUE){
   X<-as.matrix(X)
   if(typeof(X)!="double"){
     stop("Not expected character's matrix") }
-  #creation of the instance which returns reduced-centered matrix. Each variable-mean and its standard deviation are collected in a list
+  #creation of the instance which returns reduced-centered matrix. Each variable-mean and its standard deviation are collected into a list
   instance <- list()
   #function mean applied row per row to each X column
   instance$mean <-apply(X,1,function(x){return(x-mean(x))})
@@ -86,7 +85,7 @@ print(head(X))
 X_scale <-plsda.scale(X,reduce=TRUE)
 
 
-#Overloading of the print method
+#Overloading of the print( ) function
 
 print.scale <- function(objet){
   cat("New column mean (should be around 0)",":")
@@ -106,11 +105,11 @@ print.scale(X_scale)
 ```
 ![image](https://user-images.githubusercontent.com/114347666/203574173-a26307a5-4bdf-48d5-bc89-5cebd4f0bec0.png)
 
-Sample split into data_train/Test. Function to be called : "pls_split_sample" - encoding : S3 with the print native function overloaded. 
+Sample split into a train sample and into a test sample. Function to be called : "pls.split.sample" - encoding : S3 with the print native function overloaded. 
 Output function to call:print.split()
 ```{r}
 #Class S3 split function
-plsda.split_sample<-function(data,prop.train){
+plsda.split.sample<-function(data,prop.train){
 
   # controle de prop.train
   if(prop.train>1 | prop.train<0){
@@ -137,7 +136,7 @@ plsda.split_sample<-function(data,prop.train){
 
 }
 #example : split 0.60/0.40
-train_test <- plsda.split_sample(d,prop.train=0.60)
+train_test <- plsda.split.sample(d,prop.train=0.60)
 
 #Print overloading in order to display sample breakdown by train and test
 print.split <- function(objet){
